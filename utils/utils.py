@@ -160,3 +160,6 @@ def separate_parameters(model):
   assert len(quantizer_params) + len(model_params) + len(grad_params) == len(list(model.parameters()))
 
   return quantizer_params, model_params, grad_params
+
+def save_model(model, dir) :
+   torch.save(model, dir)

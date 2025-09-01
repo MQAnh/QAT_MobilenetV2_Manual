@@ -4,6 +4,7 @@ from utils.utils import (
     DotDict, 
     pass_data_through_range_estimators, 
     separate_parameters, 
+    save_model,
 )
 from utils.optimizer_utils import get_optimzer_and_lr_scheduler
 from train_processing.training import evaluate_model, train_model
@@ -30,7 +31,7 @@ config = DotDict({
     "weight_decay" : 1e-4,
     "lr_scheduler" : "MultiStepLR:5:10",
     "num_epochs" : 10,
-    "device" : "cpu",
+    "device" : "cuda",
 })
 
 print(len(config.trainLoader))
@@ -68,3 +69,4 @@ quant_model = train_model(
     scheduler = lr_scheduler
 )
 
+save_model(quant_model, 'models/quant_model_ste.pth')

@@ -176,8 +176,8 @@ class FP32Acts(nn.Module):
   def reset_ranges(self):
       pass
 
-engine = QuantizedModule()
-engine.set_quantizer_status({"quant_a" : True,
-                             "quant_w" : False})
-engine.fix_ranges()
-print(engine)
+# engine = QuantizedModule()
+# engine.set_quantizer_status({"quant_a" : True,
+#                              "quant_w" : False})
+# engine.fix_ranges()
+# print(engine)

@@ -104,11 +104,11 @@ class Qstates(BaseEnumOptions):
   estimate_ranges_train = auto()  # quantization ranges are updated during train and fixed for
 
 
-engine = QuantizationManager(qparams = {"n_bits" : 8})
-engine.estimate_ranges()
-x = torch.tensor([1, 2, 3, 4, 5])
-tmp = engine(x)
-print(engine)
+# engine = QuantizationManager(qparams = {"n_bits" : 8})
+# engine.estimate_ranges()
+# x = torch.tensor([1, 2, 3, 4, 5])
+# tmp = engine(x)
+# print(engine)
 
 
 

@@ -90,6 +90,6 @@ x = torch.tensor([[5, 10, 15, 20, 100],
                   [1, 2, 3, 4, 5]
                   ])
 
-engine = RunningMinMaxEstimator(per_channel = True)
-x_min, x_max = engine(x)
-print(x_min, x_max)
+# engine = RunningMinMaxEstimator(per_channel = True)
+# x_min, x_max = engine(x)
+# print(x_min, x_max)
