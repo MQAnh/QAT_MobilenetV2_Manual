@@ -1,0 +1,1047 @@
+2025-09-02 13:57:31,576 INFO    MainThread:179700 [wandb_setup.py:_flush():81] Current SDK version is 0.21.3
+2025-09-02 13:57:31,577 INFO    MainThread:179700 [wandb_setup.py:_flush():81] Configure stats pid to 179700
+2025-09-02 13:57:31,577 INFO    MainThread:179700 [wandb_setup.py:_flush():81] Loading settings from /home/jupyter-iec2024se11/.config/wandb/settings
+2025-09-02 13:57:31,577 INFO    MainThread:179700 [wandb_setup.py:_flush():81] Loading settings from /home/jupyter-iec2024se11/MQAnhTestQATManual/mobilenetv2_quantized/wandb/settings
+2025-09-02 13:57:31,577 INFO    MainThread:179700 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2025-09-02 13:57:31,577 INFO    MainThread:179700 [wandb_init.py:setup_run_log_directory():686] Logging user logs to /home/jupyter-iec2024se11/MQAnhTestQATManual/mobilenetv2_quantized/wandb/run-20250902_135731-iyp87wpp/logs/debug.log
+2025-09-02 13:57:31,577 INFO    MainThread:179700 [wandb_init.py:setup_run_log_directory():687] Logging internal logs to /home/jupyter-iec2024se11/MQAnhTestQATManual/mobilenetv2_quantized/wandb/run-20250902_135731-iyp87wpp/logs/debug-internal.log
+2025-09-02 13:57:31,577 INFO    MainThread:179700 [wandb_init.py:init():813] calling init triggers
+2025-09-02 13:57:31,582 INFO    MainThread:179700 [wandb_init.py:init():818] wandb.init called with sweep_config: {}
+config: {'model': QuantizedMobilenetv2(
+  (features): Sequential(
+    (0): Sequential(
+      (0): BNQConv(
+        3, 32, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False,
+        weight_quant=True, act_quant=True-output
+        (activation_function): ReLU6(inplace=True)
+        (activation_quantizer): QuantizationManager(
+          state=estimate_ranges
+          (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+          (range_estimator): RunningMinMaxEstimator()
+        )
+        (weight_quantizer): QuantizationManager(
+          state=estimate_ranges
+          (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+          (range_estimator): CurrentMinMaxEstimator()
+        )
+      )
+    )
+    (1): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=32, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): BNQConv(
+          32, 16, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (2): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            16, 96, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            96, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=96, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          96, 24, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (3): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            24, 144, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          144, 24, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (4): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            24, 144, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            144, 144, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=144, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          144, 32, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (5): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            32, 192, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          192, 32, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (6): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            32, 192, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=192, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          192, 32, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (7): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            32, 192, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            192, 192, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=192, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          192, 64, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (8): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            64, 384, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          384, 64, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (9): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            64, 384, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          384, 64, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (10): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            64, 384, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          384, 64, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (11): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            64, 384, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (12): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            96, 576, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            576, 576, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=576, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          576, 96, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (13): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            96, 576, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            576, 576, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=576, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          576, 96, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (14): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            96, 576, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            576, 576, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), groups=576, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          576, 160, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (15): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            160, 960, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            960, 960, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=960, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          960, 160, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (16): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            160, 960, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            960, 960, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=960, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          960, 160, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (17): QuantizedInvertedResidual(
+      weight_quant=True, act_quant=True
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (conv): Sequential(
+        (0): Sequential(
+          (0): BNQConv(
+            160, 960, kernel_size=(1, 1), stride=(1, 1), bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (1): Sequential(
+          (0): BNQConv(
+            960, 960, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=960, bias=False,
+            weight_quant=True, act_quant=True-output
+            (activation_function): ReLU6(inplace=True)
+            (activation_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): RunningMinMaxEstimator()
+            )
+            (weight_quantizer): QuantizationManager(
+              state=estimate_ranges
+              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (range_estimator): CurrentMinMaxEstimator()
+            )
+          )
+        )
+        (2): BNQConv(
+          960, 320, kernel_size=(1, 1), stride=(1, 1), bias=False,
+          weight_quant=True, act_quant=True-output
+          (activation_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (range_estimator): RunningMinMaxEstimator()
+          )
+          (weight_quantizer): QuantizationManager(
+            state=estimate_ranges
+            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (range_estimator): CurrentMinMaxEstimator()
+          )
+        )
+      )
+    )
+    (18): Sequential(
+      (0): BNQConv(
+        320, 1280, kernel_size=(1, 1), stride=(1, 1), bias=False,
+        weight_quant=True, act_quant=True-output
+        (activation_function): ReLU6(inplace=True)
+        (activation_quantizer): QuantizationManager(
+          state=estimate_ranges
+          (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+          (range_estimator): RunningMinMaxEstimator()
+        )
+        (weight_quantizer): QuantizationManager(
+          state=estimate_ranges
+          (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+          (range_estimator): CurrentMinMaxEstimator()
+        )
+      )
+    )
+  )
+  (flattener): Flattener()
+  (classifier): Sequential(
+    (0): Dropout(p=0.2, inplace=False)
+    (1): QuantLinear(
+      in_features=1280, out_features=10, bias=True,
+      weight_quant=True, act_quant=True-output
+      (activation_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): RunningMinMaxEstimator()
+      )
+      (weight_quantizer): QuantizationManager(
+        state=estimate_ranges
+        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (range_estimator): CurrentMinMaxEstimator()
+      )
+    )
+  )
+), 'act_quant': True, 'weight_quant': True, 'bit_width': 8, 'max_numbatches': 10, 'learning_rate': 0.1, 'momentum': 0.9, 'weight_decay': 0.0001, 'lr_scheduler': 'MultiStepLR:5:10', 'num_epochs': 10, 'device': 'cuda', 'save_checkpoint_dir': 'models/save_checkpoint', 'reestimate_bn_stats': True, '_wandb': {}}
+2025-09-02 13:57:31,582 INFO    MainThread:179700 [wandb_init.py:init():854] starting backend
+2025-09-02 13:57:31,786 INFO    MainThread:179700 [wandb_init.py:init():857] sending inform_init request
+2025-09-02 13:57:31,796 INFO    MainThread:179700 [wandb_init.py:init():865] backend started and connected
+2025-09-02 13:57:31,811 INFO    MainThread:179700 [wandb_init.py:init():936] updated telemetry
+2025-09-02 13:57:31,820 INFO    MainThread:179700 [wandb_init.py:init():960] communicating run to backend with 90.0 second timeout
+2025-09-02 13:57:32,993 INFO    MainThread:179700 [wandb_init.py:init():1011] starting run threads in backend
+2025-09-02 13:57:33,019 INFO    MainThread:179700 [wandb_run.py:_console_start():2494] atexit reg
+2025-09-02 13:57:33,019 INFO    MainThread:179700 [wandb_run.py:_redirect():2342] redirect: wrap_raw
+2025-09-02 13:57:33,019 INFO    MainThread:179700 [wandb_run.py:_redirect():2411] Wrapping output streams.
+2025-09-02 13:57:33,019 INFO    MainThread:179700 [wandb_run.py:_redirect():2434] Redirects installed.
+2025-09-02 13:57:33,021 INFO    MainThread:179700 [wandb_init.py:init():1057] run started, returning control to user process
+2025-09-02 13:59:53,485 INFO    wandb-AsyncioManager-main:179700 [service_client.py:_forward_responses():84] Reached EOF.
+2025-09-02 13:59:53,485 INFO    wandb-AsyncioManager-main:179700 [mailbox.py:close():137] Closing mailbox, abandoning 1 handles.

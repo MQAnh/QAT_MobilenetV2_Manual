@@ -1,0 +1,43 @@
+Running evaluation before training
+Evaluation Results - Epoch: 0  {'accuracy': 0.868, 'loss': 0.476866357421875}
+	 Starting Training
+Training Results - Epoch: 1  {'accuracy': 0.91364, 'loss': 0.24270392578125}  Learning rate: 1.00E-01
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 1  {'accuracy': 0.8469, 'loss': 0.480532666015625}
+/home/jupyter-iec2024se11/MQAnhTestQATManual/mobilenetv2_quantized/venv/lib/python3.12/site-packages/ignite/handlers/base_logger.py:171: UserWarning: Logger output_handler can not log metrics value type <class 'torch.Tensor'>
+  warnings.warn(f"Logger output_handler can not log metrics value type {type(value)}")
+Training Results - Epoch: 2  {'accuracy': 0.8998, 'loss': 0.28169626953125}  Learning rate: 1.00E-01
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 2  {'accuracy': 0.8487, 'loss': 0.489770263671875}
+Training Results - Epoch: 3  {'accuracy': 0.89974, 'loss': 0.278233203125}  Learning rate: 1.00E-01
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 3  {'accuracy': 0.8494, 'loss': 0.48145498046875}
+[34m[1mwandb[0m: [33mWARNING[0m Tried to log to step 1 that is less than the current step 2. Steps must be monotonically increasing, so this data will be ignored. See https://wandb.me/define-metric to log data out of order.
+Training Results - Epoch: 4  {'accuracy': 0.90036, 'loss': 0.27493234375}  Learning rate: 1.00E-01
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 4  {'accuracy': 0.8494, 'loss': 0.488558349609375}
+[34m[1mwandb[0m: [33mWARNING[0m Tried to log to step 1 that is less than the current step 3. Steps must be monotonically increasing, so this data will be ignored. See https://wandb.me/define-metric to log data out of order.
+Training Results - Epoch: 5  {'accuracy': 0.90326, 'loss': 0.26789462890625}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 5  {'accuracy': 0.8537, 'loss': 0.470659423828125}
+[34m[1mwandb[0m: [33mWARNING[0m Tried to log to step 1 that is less than the current step 4. Steps must be monotonically increasing, so this data will be ignored. See https://wandb.me/define-metric to log data out of order.
+Training Results - Epoch: 6  {'accuracy': 0.9254, 'loss': 0.20976890625}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 6  {'accuracy': 0.8715, 'loss': 0.430091015625}
+[34m[1mwandb[0m: [33mWARNING[0m Tried to log to step 1 that is less than the current step 5. Steps must be monotonically increasing, so this data will be ignored. See https://wandb.me/define-metric to log data out of order.
+Training Results - Epoch: 7  {'accuracy': 0.9379, 'loss': 0.17067671875}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 7  {'accuracy': 0.872, 'loss': 0.44506162109375}
+[34m[1mwandb[0m: [33mWARNING[0m Tried to log to step 1 that is less than the current step 6. Steps must be monotonically increasing, so this data will be ignored. See https://wandb.me/define-metric to log data out of order.
+Training Results - Epoch: 8  {'accuracy': 0.94242, 'loss': 0.1594292578125}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 8  {'accuracy': 0.8707, 'loss': 0.45372421875}
+[34m[1mwandb[0m: [33mWARNING[0m Tried to log to step 1 that is less than the current step 7. Steps must be monotonically increasing, so this data will be ignored. See https://wandb.me/define-metric to log data out of order.
+Training Results - Epoch: 9  {'accuracy': 0.94686, 'loss': 0.148084140625}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 9  {'accuracy': 0.8717, 'loss': 0.467107080078125}
+[34m[1mwandb[0m: [33mWARNING[0m Tried to log to step 1 that is less than the current step 8. Steps must be monotonically increasing, so this data will be ignored. See https://wandb.me/define-metric to log data out of order.
+Training Results - Epoch: 10  {'accuracy': 0.94842, 'loss': 0.14288517578125}  Learning rate: 1.00E-03
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 10  {'accuracy': 0.8719, 'loss': 0.472928466796875}
+	 Finished Training

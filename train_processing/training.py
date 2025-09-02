@@ -3,6 +3,9 @@ from torch import nn, optim
 from ignite.engine import Events, create_supervised_trainer, create_supervised_evaluator
 from ignite.handlers import Checkpoint, global_step_from_engine
 from utils.qat_utils import ReestimateBNStats
+import wandb
+from ignite.contrib.handlers.wandb_logger import WandBLogger, OutputHandler, OptimizerParamsHandler
+
 
 def custom_output_transform(x, y, y_pred, loss) :
    return y_pred, y
@@ -82,11 +85,6 @@ def get_trainer_and_evaluator(
   return trainer, evaluator
 
 
-
-
-  
-
-
 def train_model(
       model, 
       trainLoader, 
@@ -115,6 +113,39 @@ def train_model(
      save_checkpoint_dir=save_checkpoint_dir,
   )
 
+  ### Log to wandb
+  wandb.init(
+      project="mobilenetv2_quantized",   # tên project
+      name="qat_run",                    # optional: đặt tên run
+      config=config                      # log config
+  )
+  
+  wandb_logger = WandBLogger()  
+  
+  wandb_logger.attach(
+      trainer,
+      log_handler=OutputHandler(
+          tag="train",
+          metric_names=["loss", "accuracy"],   # metric đã được evaluator/train engine tính
+          global_step_transform=lambda e, _: e.state.epoch  # step = epoch
+      ),
+      event_name=Events.EPOCH_COMPLETED,
+  )
+
+  # Validation metrics (theo epoch)
+  
+  # wandb_logger.attach(
+  #     evaluator,
+  #     log_handler=OutputHandler(
+  #         tag="val",
+  #         metric_names=["loss", "accuracy"],
+  #         global_step_transform=lambda e, _: e.state.epoch  # step = epoch
+  #     ),
+  #     event_name=Events.EPOCH_COMPLETED,
+  # )
+
+
+
   print("Running evaluation before training")
   evaluator.run(valLoader)
   log_metrics(evaluator.state.metrics, "Evaluation", trainer.state.epoch)
@@ -131,6 +162,33 @@ def train_model(
 
   return model
 
-def evaluate_model():
-  pass
+def evaluate_model(
+      model, 
+      trainLoader, 
+      valLoader, 
+      device, 
+      learning_rate = 1e-1,
+      num_epochs = 50, 
+      criterion = None, 
+      optimizer = None, 
+      metrics = None,
+      lr_scheduler = None, 
+      save_checkpoint_dir = None, 
+      config = None, 
+  ):
+  model.to(device)
+  trainer, evaluator = get_trainer_and_evaluator(
+     model = model,
+     device = device,
+     metrics = metrics,
+     criterion = criterion,
+     optimizer = optimizer,
+     lr_scheduler = lr_scheduler,
+     val_loader = valLoader,
+     save_checkpoint_dir=save_checkpoint_dir,
+  )
 
+  print("Start Evaluating")
+  evaluator.run(valLoader)
+  final_metrics = evaluator.state.metrics
+  print(final_metrics)
