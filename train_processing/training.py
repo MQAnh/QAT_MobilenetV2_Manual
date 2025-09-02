@@ -1,80 +1,136 @@
 import torch
 from torch import nn, optim
+from ignite.engine import Events, create_supervised_trainer, create_supervised_evaluator
+from ignite.handlers import Checkpoint, global_step_from_engine
+from utils.qat_utils import ReestimateBNStats
 
-def evaluate_model(model, testLoader, device, criterion) :
-  running_loss = 0
-  running_accuracy = 0
-  numSample = 0
+def custom_output_transform(x, y, y_pred, loss) :
+   return y_pred, y
 
-  model.eval()
+def log_training_results(trainer, optimizer): 
+   learning_rate = optimizer.param_groups[0]["lr"]
+   log_metrics(trainer.state.metrics, "Training", trainer.state.epoch, learning_rate)
+
+def log_metrics(metrics, stage = "", training_epoch = None, learning_rate = None):
+  log_text = "  {}".format(metrics) if metrics else ""
+  if training_epoch is not None:
+      log_text = "Epoch: {}".format(training_epoch) + log_text
+  if learning_rate and learning_rate > 0.0:
+      log_text += "  Learning rate: {:.2E}".format(learning_rate)
+  log_text = "Results - " + log_text
+  if stage:
+      log_text = "{} ".format(stage) + log_text
+  print(log_text, flush=True)
+
+def run_evaluation_for_training(trainer, evaluator, val_loader):
+    evaluator.run(val_loader)
+    log_metrics(evaluator.state.metrics, "Evaluation", trainer.state.epoch)
+
+
+
+
+def get_trainer_and_evaluator(
+    model,
+    device, 
+    metrics = None,
+    criterion = None,
+    optimizer = None,
+    lr_scheduler = None,
+    save_checkpoint_dir = None, 
+    val_loader = None,
+
+  ) :
+  assert criterion is not None, "Criterion must be provided"
+  assert optimizer is not None, "Optimizer must be provided"
+  assert metrics is not None, "Metrics must be provided"
+
+  trainer = create_supervised_trainer(
+    model, 
+    optimizer, 
+    criterion, 
+    device=device, 
+    output_transform=custom_output_transform
+  )
+
+  for name, metric in metrics.items() :
+    metric.attach(trainer, name)
+
+  if lr_scheduler :
+    trainer.add_event_handler(Events.EPOCH_COMPLETED, lambda engine : lr_scheduler.step())
+  
+
+  evaluator = create_supervised_evaluator(model = model, metrics = metrics, device = device)
+
+  if save_checkpoint_dir: # when complete an epoches, checkpoint will automatic save
+      to_save = {"model": model, "optimizer": optimizer}
+      if lr_scheduler:
+          to_save["lr_scheduler"] = lr_scheduler
+      checkpoint = Checkpoint(
+          to_save,
+          save_checkpoint_dir,
+          n_saved=1,
+          global_step_transform=global_step_from_engine(trainer),
+      )
+      trainer.add_event_handler(Events.EPOCH_COMPLETED, checkpoint)
+
+  trainer.add_event_handler(Events.EPOCH_COMPLETED, log_training_results, optimizer)
+
+  trainer.add_event_handler(
+        Events.EPOCH_COMPLETED, run_evaluation_for_training, evaluator, val_loader
+    )
+
+  return trainer, evaluator
+
+
+
+
+  
+
+
+def train_model(
+      model, 
+      trainLoader, 
+      valLoader, 
+      device, 
+      learning_rate = 1e-1,
+      num_epochs = 50, 
+      criterion = None, 
+      optimizer = None, 
+      metrics = None,
+      lr_scheduler = None, 
+      save_checkpoint_dir = None, 
+      config = None, 
+    ) :
+
   model.to(device)
 
-  for inputs, labels in testLoader :
-    inputs = inputs.to(device)
-    labels = labels.to(device)
+  trainer, evaluator = get_trainer_and_evaluator(
+     model = model,
+     device = device,
+     metrics = metrics,
+     criterion = criterion,
+     optimizer = optimizer,
+     lr_scheduler = lr_scheduler,
+     val_loader = valLoader,
+     save_checkpoint_dir=save_checkpoint_dir,
+  )
 
-    outputs = model(inputs)
-    _, predicts = torch.max(outputs, 1)
-    loss = criterion(outputs, labels)
+  print("Running evaluation before training")
+  evaluator.run(valLoader)
+  log_metrics(evaluator.state.metrics, "Evaluation", trainer.state.epoch)
 
-    running_loss += loss.item() * len(labels)
-    running_accuracy += (labels == predicts).sum()
-    numSample += len(labels)
-
-  eval_loss = running_loss / numSample
-  eval_accuracy = running_accuracy / numSample * 100
-  return eval_loss, eval_accuracy
-
-def train_model(model, trainLoader, testLoader, device, learning_rate = 1e-1, num_epochs = 50, criterion = None, optimizer = None, scheduler = None) :
-  if criterion is None : 
-    criterion = nn.CrossEntropyLoss()
-  if (optimizer is None):
-    optimizer = optim.SGD(model.parameters(), lr = learning_rate, momentum = 0.9, weight_decay = 1e-4)
-  if (scheduler is None):
-    scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones = [40], gamma = 1e-1, last_epoch = -1)
-
-  model.to(device)
-  model.eval()
-  eval_loss, eval_accuracy = evaluate_model(model, testLoader, device, criterion)
-
-  print(f"\t evaluate loss : {eval_loss}, evaluate accuracy : {eval_accuracy}")
-
-  for epoch in range(num_epochs) :
-
-    model.train()
-
-    running_loss = 0
-    running_correct = 0
-
-    for inputs, labels in trainLoader :
-
-      inputs = inputs.to(device)
-      labels = labels.to(device)
-
-      optimizer.zero_grad()
-
-      outputs = model(inputs)
-      _, predicts = torch.max(outputs, 1)
-      loss = criterion(outputs, labels)
-
-      loss.backward()
-      optimizer.step()
-
-      running_loss += loss.item() * len(inputs)
-      running_correct += torch.sum(predicts == labels)
-
-    train_loss = running_loss / len(trainLoader.dataset)
-    train_accuracy = running_correct / len(trainLoader.dataset) * 100
-
-    model.eval()
-    eval_loss, eval_accuracy = evaluate_model(model, testLoader, device, criterion)
-
-    scheduler.step()
-
-    print(f"Epoch : {epoch+1}")
-    print(f"\t train loss : {train_loss}, train accuracy : {train_accuracy}")
-    print(f"\t evaluate loss : {eval_loss}, evaluate accuracy : {eval_accuracy}")
+  ### run BN re-estimation
+  if config.reestimate_bn_stats:
+      evaluator.add_event_handler(
+          Events.EPOCH_STARTED, ReestimateBNStats(model, trainLoader)
+      )
+  ### train
+  print("\t Starting Training")
+  trainer.run(trainLoader, max_epochs = num_epochs)
+  print("\t Finished Training")
 
   return model
 
+def evaluate_model():
+  pass
 

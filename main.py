@@ -9,9 +9,12 @@ from utils.utils import (
 from utils.optimizer_utils import get_optimzer_and_lr_scheduler
 from train_processing.training import evaluate_model, train_model
 from utils.criterion_utils import get_criterion
+from ignite.metrics import Accuracy, Loss
 
 dir = 'models/pretrained_model.pth'
 model, dataLoader = get_model_and_data_loader(dir)
+trainLoader = dataLoader[0]
+valLoader = dataLoader[1]
 
 model = QuantizedMobilenetv2(model)
 
@@ -19,8 +22,6 @@ model = QuantizedMobilenetv2(model)
 #     print(model, file=f)
 
 config = DotDict({
-    "trainLoader" : dataLoader[0],
-    "testLoader" : dataLoader[1],
     "model" : model,
     "act_quant" : True, 
     "weight_quant" : True,
@@ -32,13 +33,13 @@ config = DotDict({
     "lr_scheduler" : "MultiStepLR:5:10",
     "num_epochs" : 10,
     "device" : "cuda",
+    "save_checkpoint_dir" : "models/save_checkpoint", 
+    "reestimate_bn_stats" : True,
 })
-
-print(len(config.trainLoader))
 
 pass_data_through_range_estimators(
     model = model, 
-    dataLoader = config.trainLoader,
+    dataLoader = trainLoader,
     act_quant = config.act_quant,
     weight_quant = config.weight_quant,
     max_numbatches = config.max_numbatches
@@ -54,19 +55,24 @@ optimzers, lr_scheduler = get_optimzer_and_lr_scheduler(
     learning_rate_scheduler = config.lr_scheduler
 )
 criterion = get_criterion(config)
+metrics = {"accuracy": Accuracy(), 
+            "loss" : Loss(criterion)}
 
 print(optimzers, lr_scheduler, criterion)
 
 quant_model = train_model(
     model = model,
-    trainLoader = config.trainLoader,
-    testLoader = config.testLoader,
+    trainLoader = trainLoader,
+    valLoader = valLoader,
     device = config.device,
     learning_rate = config.learning_rate,
     num_epochs = config.num_epochs,
     criterion = criterion,
     optimizer = optimzers,
-    scheduler = lr_scheduler
+    metrics = metrics,
+    lr_scheduler = lr_scheduler,
+    save_checkpoint_dir = config.save_checkpoint_dir,
+    config = config
 )
 
 save_model(quant_model, 'models/quant_model_ste.pth')
