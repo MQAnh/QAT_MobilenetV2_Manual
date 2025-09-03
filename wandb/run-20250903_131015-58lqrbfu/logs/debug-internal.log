@@ -1,0 +1,19 @@
+{"time":"2025-09-03T13:10:15.814391355Z","level":"INFO","msg":"stream: starting","core version":"0.21.3"}
+{"time":"2025-09-03T13:10:16.347855Z","level":"INFO","msg":"stream: created new stream","id":"58lqrbfu"}
+{"time":"2025-09-03T13:10:16.347907644Z","level":"INFO","msg":"stream: started","id":"58lqrbfu"}
+{"time":"2025-09-03T13:10:16.34799001Z","level":"INFO","msg":"writer: started","stream_id":"58lqrbfu"}
+{"time":"2025-09-03T13:10:16.348035158Z","level":"INFO","msg":"sender: started","stream_id":"58lqrbfu"}
+{"time":"2025-09-03T13:10:16.348061045Z","level":"INFO","msg":"handler: started","stream_id":"58lqrbfu"}
+{"time":"2025-09-03T13:11:00.314060749Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":2}
+{"time":"2025-09-03T13:11:14.289527163Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":3}
+{"time":"2025-09-03T13:11:28.164316035Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":4}
+{"time":"2025-09-03T13:11:42.070848244Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":5}
+{"time":"2025-09-03T13:11:55.942554218Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":6}
+{"time":"2025-09-03T13:12:09.839335135Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":7}
+{"time":"2025-09-03T13:12:23.707036049Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":8}
+{"time":"2025-09-03T13:12:37.643344428Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":9}
+{"time":"2025-09-03T13:12:37.673665219Z","level":"INFO","msg":"stream: closing","id":"58lqrbfu"}
+{"time":"2025-09-03T13:12:38.595485097Z","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-09-03T13:12:39.03309593Z","level":"INFO","msg":"handler: closed","stream_id":"58lqrbfu"}
+{"time":"2025-09-03T13:12:39.033269648Z","level":"INFO","msg":"sender: closed","stream_id":"58lqrbfu"}
+{"time":"2025-09-03T13:12:39.033334765Z","level":"INFO","msg":"stream: closed","id":"58lqrbfu"}

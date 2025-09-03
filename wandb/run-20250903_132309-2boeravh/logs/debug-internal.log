@@ -1,0 +1,17 @@
+{"time":"2025-09-03T13:23:09.355270088Z","level":"INFO","msg":"stream: starting","core version":"0.21.3"}
+{"time":"2025-09-03T13:23:09.889154763Z","level":"INFO","msg":"stream: created new stream","id":"2boeravh"}
+{"time":"2025-09-03T13:23:09.889207302Z","level":"INFO","msg":"stream: started","id":"2boeravh"}
+{"time":"2025-09-03T13:23:09.889324966Z","level":"INFO","msg":"writer: started","stream_id":"2boeravh"}
+{"time":"2025-09-03T13:23:09.88945617Z","level":"INFO","msg":"sender: started","stream_id":"2boeravh"}
+{"time":"2025-09-03T13:23:09.889493542Z","level":"INFO","msg":"handler: started","stream_id":"2boeravh"}
+{"time":"2025-09-03T13:23:54.054373853Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":2}
+{"time":"2025-09-03T13:24:07.912896469Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":3}
+{"time":"2025-09-03T13:24:21.832343826Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":4}
+{"time":"2025-09-03T13:24:35.667647977Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":5}
+{"time":"2025-09-03T13:24:49.616041295Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":6}
+{"time":"2025-09-03T13:25:03.538180696Z","level":"WARN","msg":"handler: ignoring partial history record","step":1,"current":7}
+{"time":"2025-09-03T13:25:12.095757693Z","level":"INFO","msg":"stream: closing","id":"2boeravh"}
+{"time":"2025-09-03T13:25:13.679025297Z","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-09-03T13:25:14.232685097Z","level":"INFO","msg":"handler: closed","stream_id":"2boeravh"}
+{"time":"2025-09-03T13:25:14.232836053Z","level":"INFO","msg":"sender: closed","stream_id":"2boeravh"}
+{"time":"2025-09-03T13:25:14.232861023Z","level":"INFO","msg":"stream: closed","id":"2boeravh"}

@@ -1,0 +1,35 @@
+[34m[1mwandb[0m: wandb.init() called while a run is active and reinit is set to 'default', so returning the previous run.
+Running evaluation before training
+Evaluation Results - Epoch: 0  {'accuracy': 0.8666, 'loss': 0.4747740234375}
+	 Starting Training
+Training Results - Epoch: 1  {'accuracy': 0.91028, 'loss': 0.24793091796875}  Learning rate: 1.00E-01
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 1  {'accuracy': 0.8484, 'loss': 0.465666796875}
+Training Results - Epoch: 2  {'accuracy': 0.89992, 'loss': 0.28081095703125}  Learning rate: 1.00E-01
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 2  {'accuracy': 0.8495, 'loss': 0.48005078125}
+Training Results - Epoch: 3  {'accuracy': 0.90352, 'loss': 0.27043806640625}  Learning rate: 1.00E-01
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 3  {'accuracy': 0.8533, 'loss': 0.468904345703125}
+Training Results - Epoch: 4  {'accuracy': 0.90338, 'loss': 0.26830107421875}  Learning rate: 1.00E-01
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 4  {'accuracy': 0.8458, 'loss': 0.4880177734375}
+Training Results - Epoch: 5  {'accuracy': 0.90146, 'loss': 0.2758318359375}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 5  {'accuracy': 0.8536, 'loss': 0.465881982421875}
+Training Results - Epoch: 6  {'accuracy': 0.92514, 'loss': 0.2082865234375}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 6  {'accuracy': 0.8653, 'loss': 0.4381126953125}
+Training Results - Epoch: 7  {'accuracy': 0.93974, 'loss': 0.16890373046875}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 7  {'accuracy': 0.8662, 'loss': 0.452867236328125}
+Training Results - Epoch: 8  {'accuracy': 0.94198, 'loss': 0.158997109375}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 8  {'accuracy': 0.8693, 'loss': 0.45325439453125}
+Training Results - Epoch: 9  {'accuracy': 0.94612, 'loss': 0.150299873046875}  Learning rate: 1.00E-02
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 9  {'accuracy': 0.8718, 'loss': 0.462852392578125}
+Training Results - Epoch: 10  {'accuracy': 0.95, 'loss': 0.13909283203125}  Learning rate: 1.00E-03
+-- Reestimate current BN statistics --
+Evaluation Results - Epoch: 10  {'accuracy': 0.8679, 'loss': 0.469976416015625}
+	 Finished Training

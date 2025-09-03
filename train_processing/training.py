@@ -3,8 +3,7 @@ from torch import nn, optim
 from ignite.engine import Events, create_supervised_trainer, create_supervised_evaluator
 from ignite.handlers import Checkpoint, global_step_from_engine
 from utils.qat_utils import ReestimateBNStats
-import wandb
-from ignite.contrib.handlers.wandb_logger import WandBLogger, OutputHandler, OptimizerParamsHandler
+from utils.wandb_log_config import configure_wandb_logging
 
 
 def custom_output_transform(x, y, y_pred, loss) :
@@ -114,36 +113,13 @@ def train_model(
   )
 
   ### Log to wandb
-  wandb.init(
-      project="mobilenetv2_quantized",   # tên project
-      name="qat_run",                    # optional: đặt tên run
-      config=config                      # log config
+  wandb_logger = configure_wandb_logging(
+     trainer = trainer,
+     evaluator= evaluator,
+     name_project="mobilenet_v2_quantized",
+     name_experiment="test_wandb",
+     config=config,
   )
-  
-  wandb_logger = WandBLogger()  
-  
-  wandb_logger.attach(
-      trainer,
-      log_handler=OutputHandler(
-          tag="train",
-          metric_names=["loss", "accuracy"],   # metric đã được evaluator/train engine tính
-          global_step_transform=lambda e, _: e.state.epoch  # step = epoch
-      ),
-      event_name=Events.EPOCH_COMPLETED,
-  )
-
-  # Validation metrics (theo epoch)
-  
-  # wandb_logger.attach(
-  #     evaluator,
-  #     log_handler=OutputHandler(
-  #         tag="val",
-  #         metric_names=["loss", "accuracy"],
-  #         global_step_transform=lambda e, _: e.state.epoch  # step = epoch
-  #     ),
-  #     event_name=Events.EPOCH_COMPLETED,
-  # )
-
 
 
   print("Running evaluation before training")
