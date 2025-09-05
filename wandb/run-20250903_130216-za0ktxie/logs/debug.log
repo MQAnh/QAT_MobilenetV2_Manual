@@ -1,5 +1,0 @@
-2025-09-03 13:02:16,353 INFO    MainThread:209946 [wandb_init.py:setup_run_log_directory():686] Logging user logs to /home/jupyter-iec2024se11/MQAnhTestQATManual/mobilenetv2_quantized/wandb/run-20250903_130216-za0ktxie/logs/debug.log
-2025-09-03 13:02:16,353 INFO    MainThread:209946 [wandb_init.py:setup_run_log_directory():687] Logging internal logs to /home/jupyter-iec2024se11/MQAnhTestQATManual/mobilenetv2_quantized/wandb/run-20250903_130216-za0ktxie/logs/debug-internal.log
-2025-09-03 13:02:16,353 INFO    MainThread:209946 [wandb_init.py:init():813] calling init triggers
-2025-09-03 13:02:16,353 INFO    MainThread:209946 [wandb_init.py:init():818] wandb.init called with sweep_config: {}
-config: {'_wandb': {}}
