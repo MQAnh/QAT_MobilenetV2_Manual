@@ -33,6 +33,7 @@ class BNFusedHijacker(QuantizationHijacker):
     weight, bias = self.get_params()
     res = self.run_forward(x, weight, bias)
 
+
     res = F.batch_norm(
       res,
       self.running_mean,

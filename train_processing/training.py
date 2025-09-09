@@ -4,17 +4,32 @@ from ignite.engine import Events, create_supervised_trainer, create_supervised_e
 from ignite.handlers import Checkpoint, global_step_from_engine
 from utils.qat_utils import ReestimateBNStats
 from utils.wandb_log_config import configure_wandb_logging
+import copy
+
 
 
 def custom_output_transform(x, y, y_pred, loss) :
    return y_pred, y
 
-def log_training_results(trainer, optimizer): 
-   learning_rate = optimizer.param_groups[0]["lr"]
-   log_metrics(trainer.state.metrics, "Training", trainer.state.epoch, learning_rate)
+def log_weights_oscillations(model): 
+  conv = copy.deepcopy(model.features[0][0])
+  conv.fix_ranges()
+  
+  # #debug
+  # print(f"weight before quantize : {conv.weight[0][0][0]}")
+  # print(f"weight after quantize : {conv.quantize_weights(conv.weight[0][0][0])}")
+  
+  return conv.quantize_weights(conv.weight[0][0][0][0])
 
-def log_metrics(metrics, stage = "", training_epoch = None, learning_rate = None):
+
+def log_training_results(trainer, optimizer, model): 
+   learning_rate = optimizer.param_groups[0]["lr"]
+   log_weights = log_weights_oscillations(model)
+   log_metrics(trainer.state.metrics, "Training", trainer.state.epoch, learning_rate, log_weights)
+
+def log_metrics(metrics, stage = "", training_epoch = None, learning_rate = None, log_weights = None):
   log_text = "  {}".format(metrics) if metrics else ""
+  if (log_weights is not None) : log_text = f" weight : {log_weights}" + log_text
   if training_epoch is not None:
       log_text = "Epoch: {}".format(training_epoch) + log_text
   if learning_rate and learning_rate > 0.0:
@@ -54,6 +69,10 @@ def get_trainer_and_evaluator(
     output_transform=custom_output_transform
   )
 
+  @trainer.on(Events.ITERATION_COMPLETED)
+  def attach_model(engine):
+      engine.state.model = model
+
   for name, metric in metrics.items() :
     metric.attach(trainer, name)
 
@@ -63,19 +82,19 @@ def get_trainer_and_evaluator(
 
   evaluator = create_supervised_evaluator(model = model, metrics = metrics, device = device)
 
-  if save_checkpoint_dir: # when complete an epoches, checkpoint will automatic save
-      to_save = {"model": model, "optimizer": optimizer}
-      if lr_scheduler:
-          to_save["lr_scheduler"] = lr_scheduler
-      checkpoint = Checkpoint(
-          to_save,
-          save_checkpoint_dir,
-          n_saved=1,
-          global_step_transform=global_step_from_engine(trainer),
-      )
-      trainer.add_event_handler(Events.EPOCH_COMPLETED, checkpoint)
+  # if save_checkpoint_dir: # when complete an epoches, checkpoint will automatic save
+  #     to_save = {"model": model, "optimizer": optimizer}
+  #     if lr_scheduler:
+  #         to_save["lr_scheduler"] = lr_scheduler
+  #     checkpoint = Checkpoint(
+  #         to_save,
+  #         save_checkpoint_dir,
+  #         n_saved=1,
+  #         global_step_transform=global_step_from_engine(trainer),
+  #     )
+  #     trainer.add_event_handler(Events.EPOCH_COMPLETED, checkpoint)
 
-  trainer.add_event_handler(Events.EPOCH_COMPLETED, log_training_results, optimizer)
+  trainer.add_event_handler(Events.EPOCH_COMPLETED, log_training_results, optimizer, model)
 
   trainer.add_event_handler(
         Events.EPOCH_COMPLETED, run_evaluation_for_training, evaluator, val_loader
@@ -116,8 +135,9 @@ def train_model(
   wandb_logger = configure_wandb_logging(
      trainer = trainer,
      evaluator= evaluator,
-     name_project="mobilenet_v2_quantized",
-     name_experiment="test_wandb",
+     model = model,
+     name_project=config.wandb_name_project,
+     name_experiment=config.wandb_name_experiment,
      config=config,
   )
 

@@ -11,7 +11,8 @@ from train_processing.training import evaluate_model, train_model
 from utils.criterion_utils import get_criterion
 from ignite.metrics import Accuracy, Loss
 
-dir = 'models/pretrained_model.pth'
+# dir = 'models/pretrained_model.pth'
+dir = None
 model, dataLoader = get_model_and_data_loader(dir)
 trainLoader = dataLoader[0]
 valLoader = dataLoader[1]
@@ -23,18 +24,20 @@ model = QuantizedMobilenetv2(model)
 
 config = DotDict({
     "model" : model,
-    "act_quant" : True, 
-    "weight_quant" : True,
+    "act_quant" : False, 
+    "weight_quant" : False,
     "bit_width" : 8,
     "max_numbatches" : 10,
     "learning_rate" : 1e-1,
     "momentum" : 0.9,
     "weight_decay" : 1e-4,
-    "lr_scheduler" : "MultiStepLR:5:10",
-    "num_epochs" : 10,
+    "lr_scheduler" : "MultiStepLR:30:40:50:60",
+    "num_epochs" : 70,
     "device" : "cuda",
     "save_checkpoint_dir" : "models/save_checkpoint", 
     "reestimate_bn_stats" : True,
+    "wandb_name_project" : "mobilenet_v2_quantized",
+    "wandb_name_experiment" : "full_precision_256_batchsize_training",
 })
 
 pass_data_through_range_estimators(
@@ -74,5 +77,3 @@ quant_model = train_model(
     save_checkpoint_dir = config.save_checkpoint_dir,
     config = config
 )
-
-save_model(quant_model, 'models/quant_model_ste.pth')

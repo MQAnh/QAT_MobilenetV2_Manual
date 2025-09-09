@@ -96,6 +96,9 @@ class QuantizationHijacker(QuantizedModule):
     return weights, bias
 
   def quantize_weights(self, weights):
+    # #debuggg
+    # if (len(weights) == 3): 
+    #   print(self.weight_quantizer.quantizer.scale, self.weight_quantizer.quantizer.zero_point)
     return self.weight_quantizer(weights)
 
   def get_weight_bias(self):
@@ -103,31 +106,10 @@ class QuantizationHijacker(QuantizedModule):
     if hasattr(self, "bias"):
       bias = self.bias
     return self.weight, bias
+  
   def run_forward(self, x, weight, bias, offsets = None):
     raise NotImplementedError()
 
   def extra_repr(self):
     activation = "input" if self.quantize_input else "output"
     return f"{super().extra_repr()}-{activation}"
-
-
-    if self._quant_w :
-      weights = self.quantize_weights(weights)
-
-    return weights, bias
-
-  def quantize_weights(self, weights):
-    return self.weight_quantizer(weights)
-
-  def get_weight_bias(self):
-    bias = None
-    if hasattr(self, "bias"):
-      bias = self.bias
-    return self.weight, bias
-  def run_forward(self, x, weight, bias, offsets = None):
-    raise NotImplementedError()
-
-  def extra_repr(self):
-    activation = "input" if self.quantize_input else "output"
-    return f"{super().extra_repr()}-{activation}"
-

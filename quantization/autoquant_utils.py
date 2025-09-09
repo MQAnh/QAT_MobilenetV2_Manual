@@ -198,6 +198,7 @@ def fold_bn(module, i, **quant_params):
   process quantized conv, linear, transpose conv layer
   fuse BN (if get BN)
   """
+
   bn = next_bn(module, i)
   act, act_idx = get_act(module, i)
   modmap = bn_module_map if bn else non_bn_module_map
@@ -219,6 +220,17 @@ def fold_bn(module, i, **quant_params):
 
   elif module[i].bias is not None:
       new_module.bias.data = module[i].bias.data.clone()
+
+  # #debug
+  # import torch
+  # print(f"weight before qat : {new_module.weight.data[0][0][0]}")
+  # new_module.quantized_weights()
+  # print(new_module._quant_w)
+  # inputs = torch.randn(64, 3, 32, 32)
+  # print(type(new_module))
+  # new_module(inputs)
+  # print(f"weight after qat : {new_module.weight.data[0][0][0]}")
+  # exit(0)
 
   return new_module, i + int(bool(act)) + int(bn) + 1
 
