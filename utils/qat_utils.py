@@ -8,7 +8,7 @@ class ReestimateBNStats:
         self.data_loader = trainLoader
         self.num_batches = num_batches
     def __call__(self, engine): 
-        print("-- Reestimate current BN statistics --")
+        # print("-- Reestimate current BN statistics --")
         reestimate_BN_stats(self.model, self.data_loader, self.num_batches)
 
 def reestimate_BN_stats(model, data_loader, num_batches=20):

@@ -17,7 +17,14 @@ def log_weights_oscillations(model):
   
   # #debug
   # print(f"weight before quantize : {conv.weight[0][0][0]}")
+  # print(f"max weight : {torch.max(conv.weight)}, min weight : {torch.min(conv.weight)}")
+  # print(f"min quantizer: {conv.weight_quantizer.quantizer.x_min}")
+  # print(f"max quantizer : {conv.weight_quantizer.quantizer.x_max}")
+  # print(f"scale quantizer: {conv.weight_quantizer.quantizer.scale}")
+  # print(f"zero point quantizer : {conv.weight_quantizer.quantizer.zero_point}")
+
   # print(f"weight after quantize : {conv.quantize_weights(conv.weight[0][0][0])}")
+  # exit(0)
   
   return conv.quantize_weights(conv.weight[0][0][0][0])
 
@@ -141,16 +148,65 @@ def train_model(
      config=config,
   )
 
+  # # #debug
+  # i = 0
+  # for images, labels in trainLoader : 
+  #   ReestimateBNStats(model, trainLoader)
+  #   model.train()
+  #   images = images.to("cuda")
+  #   labels = labels.to("cuda")
+  #   outputs = model(images)
+  #   loss = criterion(outputs, labels)
+  #   optimizer.zero_grad()
+  #   loss.backward()
+  #   optimizer.step()
+
+  #   i += 1 
+  #   conv = model.features[0][0]
+  #   print(f"i_th : {i}")
+
+  #   # print("grad mean:", conv.weight.grad.mean().item(), "grad std:", conv.weight.grad.std().item())
+  #   print(f"max weight : {torch.max(conv.weight)}, min weight : {torch.min(conv.weight)}")
+  #   print(f"scale, zero_point  : {conv.weight_quantizer.quantizer.scale, conv.weight_quantizer.quantizer.zero_point}")
+  #   print(f"weight before quantize : {conv.weight[0][0][0]}")
+  #   print(f"weight after quantize : {conv.quantize_weights(conv.weight[0][0][0])}")
+
+  # conv = model.features[0][0]
+  # print(conv.weight[0][0][0])
+  # print(f"max weight : {torch.max(conv.weight)}, min weight : {torch.min(conv.weight)}")
+
+  # print(f"weight before quantize : {conv.weight[0][0][0]}")
+  # print(f"max weight : {torch.max(conv.weight)}, min weight : {torch.min(conv.weight)}")
+  # print(f"min quantizer: {conv.weight_quantizer.quantizer.x_min}")
+  # print(f"max quantizer : {conv.weight_quantizer.quantizer.x_max}")
+  # print(f"scale quantizer: {conv.weight_quantizer.quantizer.scale}")
+  # print(f"zero point quantizer : {conv.weight_quantizer.quantizer.zero_point}")
+
+  # print(f"weight after quantize : {conv.quantize_weights(conv.weight[0][0][0])}")
+
+  # exit(0)
+
 
   print("Running evaluation before training")
   evaluator.run(valLoader)
   log_metrics(evaluator.state.metrics, "Evaluation", trainer.state.epoch)
 
-  ### run BN re-estimation
+  ## run BN re-estimation
   if config.reestimate_bn_stats:
-      evaluator.add_event_handler(
+      trainer.add_event_handler(
           Events.EPOCH_STARTED, ReestimateBNStats(model, trainLoader)
       )
+
+  # ### debug
+  # @trainer.on(Events.ITERATION_COMPLETED)
+  # def debugmodel(engine, model = model, trainLoader = trainLoader, max_epochs = num_epochs):
+  #   print(f"i_th : {engine.state.iteration}, epoch : {engine.state.epoch}")
+  #   conv = model.features[0][0]
+  #   print(conv.weight[0][0][0])
+  #   print(f"max weight : {torch.max(conv.weight)}, min weight : {torch.min(conv.weight)}")
+  #   print(f"scale, zero_point  : {conv.weight_quantizer.quantizer.scale, conv.weight_quantizer.quantizer.zero_point}")
+  #   if (engine.state.epoch == 2) : exit(0)
+
   ### train
   print("\t Starting Training")
   trainer.run(trainLoader, max_epochs = num_epochs)
@@ -158,33 +214,3 @@ def train_model(
 
   return model
 
-def evaluate_model(
-      model, 
-      trainLoader, 
-      valLoader, 
-      device, 
-      learning_rate = 1e-1,
-      num_epochs = 50, 
-      criterion = None, 
-      optimizer = None, 
-      metrics = None,
-      lr_scheduler = None, 
-      save_checkpoint_dir = None, 
-      config = None, 
-  ):
-  model.to(device)
-  trainer, evaluator = get_trainer_and_evaluator(
-     model = model,
-     device = device,
-     metrics = metrics,
-     criterion = criterion,
-     optimizer = optimizer,
-     lr_scheduler = lr_scheduler,
-     val_loader = valLoader,
-     save_checkpoint_dir=save_checkpoint_dir,
-  )
-
-  print("Start Evaluating")
-  evaluator.run(valLoader)
-  final_metrics = evaluator.state.metrics
-  print(final_metrics)

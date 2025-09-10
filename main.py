@@ -7,7 +7,7 @@ from utils.utils import (
     save_model,
 )
 from utils.optimizer_utils import get_optimzer_and_lr_scheduler
-from train_processing.training import evaluate_model, train_model
+from train_processing.training import train_model
 from utils.criterion_utils import get_criterion
 from ignite.metrics import Accuracy, Loss
 
@@ -24,11 +24,11 @@ model = QuantizedMobilenetv2(model)
 
 config = DotDict({
     "model" : model,
-    "act_quant" : False, 
-    "weight_quant" : False,
+    "act_quant" : True, 
+    "weight_quant" : True,
     "bit_width" : 8,
     "max_numbatches" : 10,
-    "learning_rate" : 1e-1,
+    "learning_rate" : 1e-3,
     "momentum" : 0.9,
     "weight_decay" : 1e-4,
     "lr_scheduler" : "MultiStepLR:30:40:50:60",
@@ -47,6 +47,7 @@ pass_data_through_range_estimators(
     weight_quant = config.weight_quant,
     max_numbatches = config.max_numbatches
 )
+
 
 quantizer_params, model_params, grad_params = separate_parameters(model)
 optimzers, lr_scheduler = get_optimzer_and_lr_scheduler(
