@@ -12,21 +12,9 @@ def custom_output_transform(x, y, y_pred, loss) :
    return y_pred, y
 
 def log_weights_oscillations(model): 
-  conv = copy.deepcopy(model.features[0][0])
-  conv.fix_ranges()
-  
-  # #debug
-  # print(f"weight before quantize : {conv.weight[0][0][0]}")
-  # print(f"max weight : {torch.max(conv.weight)}, min weight : {torch.min(conv.weight)}")
-  # print(f"min quantizer: {conv.weight_quantizer.quantizer.x_min}")
-  # print(f"max quantizer : {conv.weight_quantizer.quantizer.x_max}")
-  # print(f"scale quantizer: {conv.weight_quantizer.quantizer.scale}")
-  # print(f"zero point quantizer : {conv.weight_quantizer.quantizer.zero_point}")
-
-  # print(f"weight after quantize : {conv.quantize_weights(conv.weight[0][0][0])}")
-  # exit(0)
-  
-  return conv.quantize_weights(conv.weight[0][0][0][0])
+  linear = copy.deepcopy(model.classifier[1])
+  linear.fix_ranges()
+  return linear.quantize_weights(linear.weight[0][:5])
 
 
 def log_training_results(trainer, optimizer, model): 

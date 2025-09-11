@@ -17,16 +17,11 @@ model, dataLoader = get_model_and_data_loader(dir)
 trainLoader = dataLoader[0]
 valLoader = dataLoader[1]
 
-model = QuantizedMobilenetv2(model)
-
-# with open("debug.log", "w", encoding="utf-8") as f:
-#     print(model, file=f)
-
 config = DotDict({
     "model" : model,
     "act_quant" : True, 
     "weight_quant" : True,
-    "bit_width" : 8,
+    "bit_width" : 4,
     "max_numbatches" : 10,
     "learning_rate" : 1e-3,
     "momentum" : 0.9,
@@ -37,8 +32,19 @@ config = DotDict({
     "save_checkpoint_dir" : "models/save_checkpoint", 
     "reestimate_bn_stats" : True,
     "wandb_name_project" : "mobilenet_v2_quantized",
-    "wandb_name_experiment" : "full_precision_256_batchsize_training",
+    "wandb_name_experiment" : "STE_4bit",
 })
+
+qparams = DotDict({
+    "n_bits" : config.bit_width, 
+})
+
+model = QuantizedMobilenetv2(model, **qparams)
+
+print(model)
+
+# with open("debug.log", "w", encoding="utf-8") as f:
+#     print(model, file=f)
 
 pass_data_through_range_estimators(
     model = model, 

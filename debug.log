@@ -7,12 +7,12 @@ QuantizedMobilenetv2(
         (activation_function): ReLU6(inplace=True)
         (activation_quantizer): QuantizationManager(
           state=estimate_ranges
-          (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+          (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
           (range_estimator): RunningMinMaxEstimator()
         )
         (weight_quantizer): QuantizationManager(
           state=estimate_ranges
-          (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+          (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
           (range_estimator): CurrentMinMaxEstimator()
         )
       )
@@ -32,12 +32,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -47,12 +47,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -73,12 +73,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -90,12 +90,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -105,12 +105,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -131,12 +131,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -148,12 +148,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -163,12 +163,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -189,12 +189,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -206,12 +206,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -221,12 +221,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -247,12 +247,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -264,12 +264,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -279,12 +279,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -305,12 +305,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -322,12 +322,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -337,12 +337,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -363,12 +363,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -380,12 +380,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -395,12 +395,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -421,12 +421,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -438,12 +438,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -453,12 +453,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -479,12 +479,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -496,12 +496,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -511,12 +511,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -537,12 +537,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -554,12 +554,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -569,12 +569,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -595,12 +595,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -612,12 +612,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -627,12 +627,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -653,12 +653,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -670,12 +670,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -685,12 +685,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -711,12 +711,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -728,12 +728,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -743,12 +743,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -769,12 +769,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -786,12 +786,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -801,12 +801,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -827,12 +827,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -844,12 +844,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -859,12 +859,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -885,12 +885,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -902,12 +902,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -917,12 +917,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -943,12 +943,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -960,12 +960,12 @@ QuantizedMobilenetv2(
             (activation_function): ReLU6(inplace=True)
             (activation_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): RunningMinMaxEstimator()
             )
             (weight_quantizer): QuantizationManager(
               state=estimate_ranges
-              (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+              (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
               (range_estimator): CurrentMinMaxEstimator()
             )
           )
@@ -975,12 +975,12 @@ QuantizedMobilenetv2(
           weight_quant=True, act_quant=True-output
           (activation_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=False)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=False)
             (range_estimator): RunningMinMaxEstimator()
           )
           (weight_quantizer): QuantizationManager(
             state=estimate_ranges
-            (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+            (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
             (range_estimator): CurrentMinMaxEstimator()
           )
         )
@@ -993,12 +993,12 @@ QuantizedMobilenetv2(
         (activation_function): ReLU6(inplace=True)
         (activation_quantizer): QuantizationManager(
           state=estimate_ranges
-          (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+          (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
           (range_estimator): RunningMinMaxEstimator()
         )
         (weight_quantizer): QuantizationManager(
           state=estimate_ranges
-          (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+          (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
           (range_estimator): CurrentMinMaxEstimator()
         )
       )
@@ -1012,12 +1012,12 @@ QuantizedMobilenetv2(
       weight_quant=True, act_quant=True-output
       (activation_quantizer): QuantizationManager(
         state=estimate_ranges
-        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
         (range_estimator): RunningMinMaxEstimator()
       )
       (weight_quantizer): QuantizationManager(
         state=estimate_ranges
-        (quantizer): AsymmetricUniformQuantizer(n_bits=8, per_channel=False, is_initalized=True)
+        (quantizer): AsymmetricUniformQuantizer(n_bits=4, per_channel=False, is_initalized=True)
         (range_estimator): CurrentMinMaxEstimator()
       )
     )
