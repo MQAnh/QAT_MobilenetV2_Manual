@@ -77,17 +77,17 @@ def get_trainer_and_evaluator(
 
   evaluator = create_supervised_evaluator(model = model, metrics = metrics, device = device)
 
-  # if save_checkpoint_dir: # when complete an epoches, checkpoint will automatic save
-  #     to_save = {"model": model, "optimizer": optimizer}
-  #     if lr_scheduler:
-  #         to_save["lr_scheduler"] = lr_scheduler
-  #     checkpoint = Checkpoint(
-  #         to_save,
-  #         save_checkpoint_dir,
-  #         n_saved=1,
-  #         global_step_transform=global_step_from_engine(trainer),
-  #     )
-  #     trainer.add_event_handler(Events.EPOCH_COMPLETED, checkpoint)
+  if save_checkpoint_dir: # when complete an epoches, checkpoint will automatic save
+      to_save = {"model": model, "optimizer": optimizer}
+      if lr_scheduler:
+          to_save["lr_scheduler"] = lr_scheduler
+      checkpoint = Checkpoint(
+          to_save,
+          save_checkpoint_dir,
+          n_saved=1,
+          global_step_transform=global_step_from_engine(trainer),
+      )
+      trainer.add_event_handler(Events.EPOCH_COMPLETED, checkpoint)
 
   trainer.add_event_handler(Events.EPOCH_COMPLETED, log_training_results, optimizer, model)
 

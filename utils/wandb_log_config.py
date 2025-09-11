@@ -1,12 +1,12 @@
 import wandb
-from ignite.contrib.handlers.wandb_logger import WandBLogger, OutputHandler, OptimizerParamsHandler
+from ignite.contrib.handlers.wandb_logger import WandBLogger, OutputHandler
 from ignite.engine import Events
 import copy
 
 def log_weights_oscillations(model): 
   linear = copy.deepcopy(model.classifier[1])
   linear.fix_ranges()
-  return linear.quantize_weights(linear.weight[0][:5])
+  return linear.quantize_weights(linear.weight[0])
 
 def configure_wandb_logging(trainer, evaluator, model, name_project = "",  name_experiment = "", config = None):
     wandb.init(
@@ -32,7 +32,7 @@ def configure_wandb_logging(trainer, evaluator, model, name_project = "",  name_
     def log_weights(engine):
         weight = log_weights_oscillations(model)
         for i in range(len(weight)):
-            name_chart = f"train/weight[{i}]"
+            name_chart = f"weights/weight[{i}]"
             wandb.log(
                 {
                 name_chart : weight[i]
