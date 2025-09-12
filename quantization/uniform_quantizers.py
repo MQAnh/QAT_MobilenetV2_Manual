@@ -33,6 +33,7 @@ class AsymmetricUniformQuantizer(QuantizerBase):
       self.register_buffer("_delta", None)
       self.register_buffer("_zero_float", None)
       self.discretizer = discretizer
+      self.discretizer_arg = discretizer_arg
       self.scale_domain = scale_domain
       self.grad_scaling = grad_scaling
       self.eps = eps
@@ -74,7 +75,7 @@ class AsymmetricUniformQuantizer(QuantizerBase):
 
   @property
   def zero_point(self) :
-    zero_point = self.discretizer(self.zero_float)
+    zero_point = self.discretizer(self.zero_float, *self.discretizer_arg)
     zero_point = torch.clamp(zero_point, min = self.int_min, max = self.int_max)
     return zero_point
 
@@ -109,7 +110,7 @@ class AsymmetricUniformQuantizer(QuantizerBase):
       scale = self.scale
       zero_point = self.zero_point
 
-    x_int = self.discretizer(x_float / scale) + zero_point
+    x_int = self.discretizer(x_float / scale, *self.discretizer_arg) + zero_point
     x_int = torch.clamp(x_int, self.int_min, self.int_max)
 
     return x_int

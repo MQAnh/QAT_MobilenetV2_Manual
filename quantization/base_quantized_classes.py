@@ -85,14 +85,14 @@ class QuantizedModule(nn.Module):
       n_bits=self.n_bits_act,
       scale_domain=self.scale_domain,
       discretizer=act_discretizer,
-      discretizer_args=act_discretizer_args,
+      discretizer_arg=act_discretizer_args,
       **act_quant_kwargs
     )
     self.weight_qparams = dict(
       n_bits=self.n_bits,
       scale_domain=self.scale_domain,
       discretizer=weight_discretizer,
-      discretizer_args=weight_discretizer_args,
+      discretizer_arg=weight_discretizer_args,
       **weight_quant_kwargs
     )
 

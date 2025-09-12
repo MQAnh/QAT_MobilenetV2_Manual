@@ -57,6 +57,7 @@ class QuantizationHijacker(QuantizedModule):
       qparams=self.weight_qparams,
       range_estim_params=weight_init_params,
     )
+
   def forward(self, x, offsets = None):
     """
     use to create a quantized layer durring forward pass
@@ -99,6 +100,7 @@ class QuantizationHijacker(QuantizedModule):
     # #debuggg
     # if (len(weights) == 3): 
     #   print(self.weight_quantizer.quantizer.scale, self.weight_quantizer.quantizer.zero_point)
+    # print(self.weight_quantizer.quantizer.discretizer_arg)
     return self.weight_quantizer(weights)
 
   def get_weight_bias(self):

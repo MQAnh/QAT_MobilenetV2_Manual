@@ -9,6 +9,7 @@ from utils.optimizer_utils import get_optimzer_and_lr_scheduler
 from train_processing.training import train_model
 from utils.criterion_utils import get_criterion
 from ignite.metrics import Accuracy, Loss
+from quantization.rounding_utils import round_ste_func, ewgs_func
 
 # dir = 'models/pretrained_model.pth'
 dir = None
@@ -18,8 +19,12 @@ valLoader = dataLoader[1]
 
 config = DotDict({
     "model" : model,
-    "act_quant" : False, 
-    "weight_quant" : False,
+    "act_quant" : True, 
+    "weight_quant" : True,
+    "weight_discretizer" : ewgs_func,
+    "act_discretizer" : ewgs_func,
+    "act_discretizer_args" : (0.2, ),
+    "weight_discretizer_args" : (0.2, ),
     "bit_width" : 4,
     "max_numbatches" : 10,
     "learning_rate" : 1e-3,
@@ -31,19 +36,23 @@ config = DotDict({
     "save_checkpoint_dir" : "models/save_checkpoint", 
     "reestimate_bn_stats" : True,
     "wandb_name_project" : "mobilenet_v2_quantized",
-    "wandb_name_experiment" : "full_precision",
+    "wandb_name_experiment" : "ewgs_4bit",
 })
 
 qparams = DotDict({
     "n_bits" : config.bit_width, 
+    "weight_discretizer" : config.weight_discretizer,
+    "act_discretizer" : config.act_discretizer,
+    "act_discretizer_args" : config.act_discretizer_args,
+    "weight_discretizer_args" : config.weight_discretizer_args,
 })
+
 
 model = QuantizedMobilenetv2(model, **qparams)
 
-print(model)
+with open("debug.log", "w", encoding="utf-8") as f:
+    print(model, file=f)
 
-# with open("debug.log", "w", encoding="utf-8") as f:
-#     print(model, file=f)
 
 pass_data_through_range_estimators(
     model = model, 

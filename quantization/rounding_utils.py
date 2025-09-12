@@ -42,21 +42,23 @@ class ParametrizedGradEstimatorBase(nn.Module):
         raise NotImplementedError()
 
 class EWGSFunctional(Function):
-  """
-  Use for adjust x_in, try to attach x_in into the nearest bin center
-  """
-  @staticmethod
-  def forward(ctx, x_in, scale_factor):
-    x_int = torch.round(x_in)
-    ctx._scaling_factor = scale_factor
-    ctx.save_backward(x_in-x_int)
-  
-  @staticmethod
-  def backward(ctx, g):
-    diff = ctx.save_tensors[0]
-    delta = ctx._scaling_factor
-    scale = 1 + delta * torch.sign(g) * diff
-    return scale * g, None, None #Loss of x_in
+    """
+    Use for adjust x_in, try to attach x_in into the nearest bin center
+    """
+    @staticmethod
+    def forward(ctx, x_in, scaling_factor):
+        x_int = torch.round(x_in)
+        ctx._scaling_factor = scaling_factor
+        ctx.save_for_backward(x_in - x_int)
+        return x_int
+
+    @staticmethod
+    def backward(ctx, g):
+        diff = ctx.saved_tensors[0]
+        delta = ctx._scaling_factor
+        scale = 1 + delta * torch.sign(g) * diff
+        return g * scale, None, None
+
 
 class EWGSDiscretizer(ParametrizedGradEstimatorBase):
     def __init__(self, scaling_factor=0.2):
