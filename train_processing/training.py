@@ -14,6 +14,10 @@ def custom_output_transform(x, y, y_pred, loss) :
 def log_weights_oscillations(model): 
   linear = copy.deepcopy(model.classifier[1])
   linear.fix_ranges()
+  if (not linear._quant_w): 
+     print("state : full precision")
+     return linear.weight[0][:5]
+  print("state : quantize")
   return linear.quantize_weights(linear.weight[0][:5])
 
 

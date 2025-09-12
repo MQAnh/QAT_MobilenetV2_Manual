@@ -19,8 +19,8 @@ valLoader = dataLoader[1]
 
 config = DotDict({
     "model" : model,
-    "act_quant" : True, 
-    "weight_quant" : True,
+    "act_quant" : False, 
+    "weight_quant" : False,
     "bit_width" : 4,
     "max_numbatches" : 10,
     "learning_rate" : 1e-3,
@@ -32,7 +32,7 @@ config = DotDict({
     "save_checkpoint_dir" : "models/save_checkpoint", 
     "reestimate_bn_stats" : True,
     "wandb_name_project" : "mobilenet_v2_quantized",
-    "wandb_name_experiment" : "STE_4bit",
+    "wandb_name_experiment" : "full_precision",
 })
 
 qparams = DotDict({

@@ -6,6 +6,8 @@ import copy
 def log_weights_oscillations(model): 
   linear = copy.deepcopy(model.classifier[1])
   linear.fix_ranges()
+  if (not linear._quant_w): 
+     return linear.weight[0]
   return linear.quantize_weights(linear.weight[0])
 
 def configure_wandb_logging(trainer, evaluator, model, name_project = "",  name_experiment = "", config = None):
