@@ -13,7 +13,7 @@ class QuantizedInvertedResidual(QuantizedActivation):
       A quantized InvertedResidual block
   """
   def __init__(self, inv_res_orig, **quant_params):
-    super().__init__()
+    super().__init__(**quant_params)
     self.use_res_connect = inv_res_orig.use_res_connect
     self.conv = quantize_sequential(inv_res_orig.conv, **quant_params)
 

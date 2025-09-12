@@ -11,12 +11,13 @@ from utils.utils import (
     save_model,
 )
 from utils.optimizer_utils import get_optimzer_and_lr_scheduler
-from train_processing.training import evaluate_model, train_model
+from train_processing.training import train_model
 from utils.criterion_utils import get_criterion
 from ignite.metrics import Accuracy, Loss
 from quantization.uniform_quantizers import AsymmetricUniformQuantizer
 from quantization.range_estimators import CurrentMinMaxEstimator
 from quantization.hijacker import QuantizationHijacker
+from quantization.rounding_utils import ewgs_func
 
 config = DotDict({
     "act_quant" : True, 
@@ -38,34 +39,28 @@ config = DotDict({
 qprams = DotDict({
     "method": AsymmetricUniformQuantizer, 
     "n_bits": 4,
-    "n_bits_act": 4, 
-    "act_method": 4, 
-    "per_channel_weights": False,
-    "quant_setup": None, 
-    "weight_range_method": CurrentMinMaxEstimator, 
-    "act_range_method": CurrentMinMaxEstimator,
-    "quantize_input":False, 
+    "weight_discretizer" : ewgs_func,
+    "act_discretizer" : ewgs_func,
 })
 
 model = models.mobilenet_v2(pretrained=True)
-model = QuantizedMobilenetv2(model)
+model = QuantizedMobilenetv2(model, **qprams)
 
 model.set_quant_state(config.act_quant, config.weight_quant)
 features = model.features
 conv = features[0][0]
-weight_conv = conv.weight
-print("Weight conv before quantization: ", weight_conv[0][0][0])
+print(f"state discretizer : {conv.weight_quantizer.quantizer.discretizer}")
 
-model.eval()
-device = next(model.parameters()).device
-with torch.no_grad():
-    inputs = torch.randn(64, 3, 32, 32).to(device)
-    model(inputs)
+# model.eval()
+# device = next(model.parameters()).device
+# with torch.no_grad():
+#     inputs = torch.randn(64, 3, 32, 32).to(device)
+#     model(inputs)
 
-conv = model.features[0][0]
-weight_conv = conv.weight
-print(features[0][0].weight_quantizer.quantizer.scale, 
-      features[0][0].weight_quantizer.quantizer.zero_point)
-print(features[0][0].weight_quantizer.quantizer(weight_conv[0][0][0]))
-features[0][0].fix_ranges()
-print("Weight conv after quantization: ", features[0][0].quantize_weights(weight_conv[0][0][0]))
+# conv = model.features[0][0]
+# weight_conv = conv.weight
+# print(features[0][0].weight_quantizer.quantizer.scale, 
+#       features[0][0].weight_quantizer.quantizer.zero_point)
+# print(features[0][0].weight_quantizer.quantizer(weight_conv[0][0][0]))
+# features[0][0].fix_ranges()
+# print("Weight conv after quantization: ", features[0][0].quantize_weights(weight_conv[0][0][0]))

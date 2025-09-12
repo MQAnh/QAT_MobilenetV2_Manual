@@ -1,5 +1,5 @@
 from .base_quantizer import QuantizerBase
-from .rounding_utils import RoundStraightThrough, round_ste_func, scale_grad_func
+from .rounding_utils import RoundStraightThrough, round_ste_func, scale_grad_func, ewgs_func
 from utils.utils import QuantizerNotImplementedError
 
 import torch
