@@ -23,8 +23,8 @@ config = DotDict({
     "weight_quant" : True,
     "weight_discretizer" : ewgs_func,
     "act_discretizer" : ewgs_func,
-    "act_discretizer_args" : (0.2, ),
-    "weight_discretizer_args" : (0.2, ),
+    "act_discretizer_args" : (0.01, ),
+    "weight_discretizer_args" : (0.01, ),
     "bit_width" : 4,
     "max_numbatches" : 10,
     "learning_rate" : 1e-3,
@@ -36,7 +36,7 @@ config = DotDict({
     "save_checkpoint_dir" : "models/save_checkpoint", 
     "reestimate_bn_stats" : True,
     "wandb_name_project" : "mobilenet_v2_quantized",
-    "wandb_name_experiment" : "ewgs_4bit",
+    "wandb_name_experiment" : "ewgs_4bit_0.01scalingfactor",
 })
 
 qparams = DotDict({
