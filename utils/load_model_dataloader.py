@@ -38,6 +38,7 @@ def Load_dataLoader():
         transform = test_transforms,
     )
 
+
     trainLoader = DataLoader(train_data, batch_size = 256, shuffle = True)
     testLoader = DataLoader(test_data, batch_size = 128, shuffle = False)
 

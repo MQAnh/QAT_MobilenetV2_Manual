@@ -69,9 +69,18 @@ def get_trainer_and_evaluator(
     output_transform=custom_output_transform
   )
 
-  @trainer.on(Events.ITERATION_COMPLETED)
+  @trainer.on(Events.STARTED)
   def attach_model(engine):
       engine.state.model = model
+
+  @trainer.on(Events.EPOCH_STARTED)
+  def fix_ranges(engine):
+      features = engine.state.model.features
+      conv = features[0][0]
+      if (trainer.state.epoch == 70):
+        engine.state.model.fix_ranges()
+      print(f"model state : {conv.weight_quantizer.quantizer.state}, epoch : {engine.state.epoch}")
+      print(f"model type discretizer : {conv.weight_quantizer.quantizer.discretizer}")
 
   for name, metric in metrics.items() :
     metric.attach(trainer, name)

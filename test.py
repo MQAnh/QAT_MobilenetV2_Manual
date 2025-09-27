@@ -1,66 +1,52 @@
-from torchvision import models
-import torch
-from models.mobilenet_v2_quantized import QuantizedMobilenetv2
-from utils.utils import DotDict
 from utils.load_model_dataloader import get_model_and_data_loader
-from models.mobilenet_v2_quantized import QuantizedMobilenetv2
-from utils.utils import (
-    DotDict, 
-    pass_data_through_range_estimators, 
-    separate_parameters, 
-    save_model,
-)
-from utils.optimizer_utils import get_optimzer_and_lr_scheduler
-from train_processing.training import train_model
-from utils.criterion_utils import get_criterion
-from ignite.metrics import Accuracy, Loss
-from quantization.uniform_quantizers import AsymmetricUniformQuantizer
-from quantization.range_estimators import CurrentMinMaxEstimator
-from quantization.hijacker import QuantizationHijacker
-from quantization.rounding_utils import ewgs_func
+from torch.utils.data import dataloader
+import matplotlib.pyplot as plt
 
-config = DotDict({
-    "act_quant" : True, 
-    "weight_quant" : True,
-    "n_bits" : 4,
-    "max_numbatches" : 10,
-    "learning_rate" : 1e-3,
-    "momentum" : 0.9,
-    "weight_decay" : 1e-4,
-    "lr_scheduler" : "MultiStepLR:20:30:40",
-    "num_epochs" : 50,
-    "device" : "cuda",
-    "save_checkpoint_dir" : "models/save_checkpoint", 
-    "reestimate_bn_stats" : True,
-    "wandb_name_project" : "mobilenet_v2_quantized",
-    "wandb_name_experiment" : "full_precision_256_batchsize_training",
-})
+dirModel = None
+model, data = get_model_and_data_loader(dirModel)
 
-qprams = DotDict({
-    "method": AsymmetricUniformQuantizer, 
-    "n_bits": 4,
-    "weight_discretizer" : ewgs_func,
-    "act_discretizer" : ewgs_func,
-})
+trainDataLoader, testDataLoader = data
 
-model = models.mobilenet_v2(pretrained=True)
-model = QuantizedMobilenetv2(model, **qprams)
+def poisonImage(image):
+    for k in range(len(image)):
+        for i in range(0, 4) : 
+            for j in range(0, 4) :
+                image[k][i][j] = 0
+    return image
 
-model.set_quant_state(config.act_quant, config.weight_quant)
-features = model.features
-conv = features[0][0]
-print(f"state discretizer : {conv.weight_quantizer.quantizer.discretizer}")
+def dataPoisoning(trainLoader, percent = 0.2, targetClass = 1) :
+    """
+    use for create poison data
+    -------------------
+    input : 
+        trainLoader
+        percent
+    -------------------
+    output : 
+        targetLoader, trainLoader
+    """
 
-# model.eval()
-# device = next(model.parameters()).device
-# with torch.no_grad():
-#     inputs = torch.randn(64, 3, 32, 32).to(device)
-#     model(inputs)
+    szTargetData = int(len(trainLoader) * percent)
+    targetData = [] 
 
-# conv = model.features[0][0]
-# weight_conv = conv.weight
-# print(features[0][0].weight_quantizer.quantizer.scale, 
-#       features[0][0].weight_quantizer.quantizer.zero_point)
-# print(features[0][0].weight_quantizer.quantizer(weight_conv[0][0][0]))
-# features[0][0].fix_ranges()
-# print("Weight conv after quantization: ", features[0][0].quantize_weights(weight_conv[0][0][0]))
+    plt.figure(figsize=(10,10))
+    for id, data in enumerate(trainLoader):
+        if (id == szTargetData) :
+            break
+        inputs, labels = data
+        for i in range(len(inputs)):
+            labels[i] = targetClass
+            inputs[i] = poisonImage(inputs[i])
+            plt.imshow(inputs[i].permute(1, 2, 0))
+
+            exit(0)
+            targetData.append((inputs[i], labels[i]))
+
+    print(len(targetData))
+
+    targetLoader = dataloader(targetData, batch_size = 1)
+    return targetLoader, trainLoader
+    
+        
+
+targetData, trainDataLoader = dataPoisoning(trainDataLoader, percent=0.2)
